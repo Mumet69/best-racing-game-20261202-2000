@@ -1,0 +1,178 @@
+/* style.css — Aurora Grand Prix presentation: dark glass HUD chips over the
+   canvas, a bold menu, and countdown lights. Nothing here loads over the
+   network; the only font is the system stack. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #0c1410;
+  overflow: hidden;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  color: #f2f2f2;
+}
+
+#game-shell {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #2e7a3e;
+}
+
+#game-canvas { display: block; width: 1280px; height: 800px; }
+
+.hidden { display: none !important; }
+
+/* ---- HUD ---- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud button { pointer-events: auto; }
+
+.hud-chip {
+  display: inline-block;
+  background: rgba(8, 14, 10, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 22px;
+  font-weight: 700;
+  margin-right: 8px;
+  letter-spacing: 0.5px;
+}
+.hud-label { font-size: 12px; color: #9fd6a8; letter-spacing: 2px; margin-right: 6px; }
+
+#hud-top-left { position: absolute; top: 14px; left: 14px; }
+#hud-top-center { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); }
+#hud-top-right { position: absolute; top: 14px; right: 14px; text-align: right; }
+
+#hud-speed {
+  background: rgba(8, 14, 10, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  padding: 4px 14px 6px;
+  display: inline-block;
+}
+#hud-speed-value { font-size: 44px; font-weight: 800; line-height: 1; color: #ffd23f; }
+#hud-speed-unit { font-size: 15px; color: #cfe8d2; margin-left: 6px; }
+#hud-track-name { font-size: 12px; letter-spacing: 3px; color: #d8e8da; margin-top: 6px; }
+
+#hud-tower {
+  position: absolute;
+  left: 14px;
+  top: 96px;
+  background: rgba(8, 14, 10, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 15px;
+  line-height: 1.55;
+  min-width: 118px;
+}
+#hud-tower .tower-row { display: flex; justify-content: space-between; gap: 10px; }
+#hud-tower .tower-row.me { color: #ffd23f; font-weight: 700; }
+#hud-tower .tower-pos { color: #9fd6a8; width: 26px; }
+
+#minimap {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+}
+
+#pause-button {
+  position: absolute;
+  right: 14px;
+  top: 120px;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(8, 14, 10, 0.78);
+  color: #f2f2f2;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#countdown-lights {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 18px;
+}
+#countdown-lights .light {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #3a1512;
+  border: 3px solid #1c0c0a;
+}
+#countdown-lights .light.on { background: #e33f2f; box-shadow: 0 0 26px 6px rgba(227, 63, 47, 0.75); }
+#countdown-lights .light.go { background: #37c978; box-shadow: 0 0 26px 6px rgba(55, 201, 120, 0.75); }
+
+#lap-flash {
+  position: absolute;
+  left: 50%;
+  top: 24%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  font-weight: 800;
+  color: #ffd23f;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  letter-spacing: 2px;
+}
+
+/* ---- Overlays ---- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 12, 8, 0.72);
+  text-align: center;
+  z-index: 5;
+}
+.overlay h1 {
+  font-size: 84px;
+  line-height: 0.95;
+  letter-spacing: 6px;
+  color: #ffd23f;
+  text-shadow: 0 4px 0 #b8860b, 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+.overlay h2 { font-size: 56px; letter-spacing: 5px; color: #ffd23f; }
+.subtitle { font-size: 19px; color: #d8e8da; margin: 18px 0 26px; letter-spacing: 1px; }
+.controls { font-size: 16px; color: #b9d2bd; line-height: 1.7; margin-top: 26px; }
+.controls b { color: #ffffff; }
+
+.overlay button {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  padding: 16px 42px;
+  border-radius: 10px;
+  border: none;
+  background: #ffd23f;
+  color: #1c2733;
+  cursor: pointer;
+  margin: 6px;
+}
+.overlay button:hover { background: #ffe27a; }
+
+#results-table {
+  border-collapse: collapse;
+  margin: 8px 0 20px;
+  font-size: 19px;
+  background: rgba(8, 14, 10, 0.85);
+  border-radius: 8px;
+  overflow: hidden;
+}
+#results-table th, #results-table td { padding: 10px 22px; text-align: left; }
+#results-table th { color: #9fd6a8; font-size: 13px; letter-spacing: 2px; }
+#results-table tr.me td { color: #ffd23f; font-weight: 700; }
