@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Grand Prix — Northlight Circuit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-shell">
+  <canvas id="game-canvas" width="1280" height="800"></canvas>
+
+  <!-- Race HUD: lap, position, speed, lap times, minimap, position tower -->
+  <div id="hud" class="hidden">
+    <div id="hud-top-left">
+      <div class="hud-chip"><span class="hud-label">LAP</span> <span id="hud-lap">1/3</span></div>
+      <div class="hud-chip"><span class="hud-label">POS</span> <span id="hud-pos">5th</span></div>
+    </div>
+    <div id="hud-top-center">
+      <div class="hud-chip"><span class="hud-label">LAP TIME</span> <span id="hud-laptime">0:00.000</span></div>
+      <div class="hud-chip"><span class="hud-label">BEST</span> <span id="hud-best">--:--.---</span></div>
+    </div>
+    <div id="hud-top-right">
+      <div id="hud-speed"><span id="hud-speed-value">0</span><span id="hud-speed-unit">km/h</span></div>
+      <div id="hud-track-name">NORTHLIGHT CIRCUIT</div>
+    </div>
+    <div id="hud-tower"></div>
+    <canvas id="minimap" width="220" height="150"></canvas>
+    <button id="pause-button" type="button" title="Pause (P)">II</button>
+    <div id="countdown-lights" class="hidden">
+      <span class="light"></span><span class="light"></span><span class="light"></span>
+      <span class="light"></span><span class="light"></span>
+    </div>
+    <div id="lap-flash" class="hidden"></div>
+  </div>
+
+  <!-- Main menu -->
+  <div id="menu-overlay" class="overlay">
+    <h1>AURORA<br>GRAND PRIX</h1>
+    <p class="subtitle">Northlight Circuit &middot; 3 laps &middot; 5 cars &middot; one chequered flag</p>
+    <button id="start-button" type="button">START RACE</button>
+    <p class="controls">Drive: <b>W A S D</b> or <b>Arrow keys</b> &middot; Pause: <b>P</b><br>
+    Brake early for the hairpins. Stay on the asphalt &mdash; the grass is slow.</p>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause-overlay" class="overlay hidden">
+    <h2>PAUSED</h2>
+    <button id="resume-button" type="button">RESUME</button>
+    <button id="restart-button" type="button">RESTART RACE</button>
+  </div>
+
+  <!-- Results -->
+  <div id="results-overlay" class="overlay hidden">
+    <h2>RACE COMPLETE</h2>
+    <p id="results-headline" class="subtitle"></p>
+    <table id="results-table">
+      <thead><tr><th>POS</th><th>DRIVER</th><th>BEST LAP</th><th>TOTAL</th></tr></thead>
+      <tbody id="results-body"></tbody>
+    </table>
+    <button id="race-again-button" type="button">RACE AGAIN</button>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
